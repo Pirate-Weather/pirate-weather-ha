@@ -1,0 +1,139 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "Konum zaten yapılandırılmış"
+        },
+        "error": {
+            "cannot_connect": "Bağlanılamadı",
+            "invalid_api_key": "Geçersiz API anahtarı",
+            "select_forecast_days": "En az bir gün seçin.",
+            "select_forecast_hours": "En az bir saat seçin.",
+            "invalid_hourly_range": "Bitiş saati başlangıç saatinden büyük veya ona eşit olmalıdır."
+        },
+        "step": {
+            "user": {
+                "sections": {
+                    "advanced": {
+                        "name": "Gelişmiş",
+                        "data": {
+                            "models": "Hariç tutulacak hava durumu modelleri (csv)",
+                            "pw_round": "Değerleri en yakın tam sayıya yuvarla. Seçilen birimlerin sistem birimleriyle eşleştiğinden emin olun.",
+                            "endpoint": "Geliştirme veya yerel kaynak kullanmak için https:// ile uç nokta. Varsayılan: api.pirateweather.net",
+                            "units": "Birimler."
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API Anahtarı",
+                    "language": "Dil",
+                    "latitude": "Enlem. Geçerli konumu kullanmak için 0 girin",
+                    "longitude": "Boylam. Geçerli konumu kullanmak için 0 girin",
+                    "mode": "Hava Durumu varlığı için tahmin modu",
+                    "monitored_conditions": "Sensör oluşturulacak izlenen koşullar.",
+                    "pw_platform": "Oluşturulacak varlıklar",
+                    "scan_interval": "Güncellemeler arasında beklenecek saniye. 900 saniyenin (15 dakika) altına düşürülmesi önerilmez.",
+                    "daily_forecast_enabled": "Günlük tahmin sensörleri",
+                    "forecast_days": "Tahmin günleri",
+                    "hourly_forecast_enabled": "Saatlik tahmin sensörleri",
+                    "hourly_schedule": "Saatlik program",
+                    "forecast_hours": "Belirli saatler",
+                    "hourly_count": "Yaklaşan saat sayısı",
+                    "hourly_start": "Başlangıç saati",
+                    "hourly_end": "Bitiş saati",
+                    "hourly_interval": "Aralık (saat)"
+                },
+                "description": "Pirate Weather entegrasyonunu kurun. API anahtarı oluşturmak için pirateweather.net adresini ziyaret edin",
+                "data_description": {
+                    "forecast_hours": "Şu andan itibaren saat farkları (0–167). 0, geçerli tahmin saatidir.",
+                    "hourly_count": "1 saat ileriden başlar ve bu sayıya kadar her saati içerir (1–167).",
+                    "hourly_end": "Şu andan itibaren farklar (0–167). Aralığa denk geldiğinde bitiş saati dahil edilir."
+                }
+            },
+            "forecast_summary": {
+                "title": "Tahmin sensörlerini gözden geçir",
+                "description": "Paylaşılan koşul seçiminiz {daily_count} günlük ve {hourly_count} saatlik tahmin sensörü (toplam {forecast_total}) oluşturacaktır. Yalnızca her tahmin türü tarafından desteklenen koşullar sayılır. Mevcut durum sensörlerinin oluşturulması değişmez. Kaydetmek için Gönder'e basın."
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "Bağlanılamadı",
+            "invalid_api_key": "Geçersiz API anahtarı",
+            "select_forecast_days": "En az bir gün seçin.",
+            "select_forecast_hours": "En az bir saat seçin.",
+            "invalid_hourly_range": "Bitiş saati başlangıç saatinden büyük veya ona eşit olmalıdır."
+        },
+        "step": {
+            "init": {
+                "sections": {
+                    "advanced": {
+                        "name": "Gelişmiş",
+                        "data": {
+                            "models": "Hariç tutulacak hava durumu modelleri (csv)",
+                            "pw_round": "Değerleri en yakın tam sayıya yuvarla. Seçilen birimlerin sistem birimleriyle eşleştiğinden emin olun.",
+                            "endpoint": "Geliştirme veya yerel kaynak kullanmak için https:// ile uç nokta. Varsayılan: api.pirateweather.net",
+                            "units": "Birimler."
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API Anahtarı",
+                    "language": "Dil",
+                    "latitude": "Enlem. Geçerli konumu kullanmak için 0 girin",
+                    "longitude": "Boylam. Geçerli konumu kullanmak için 0 girin",
+                    "scan_interval": "Güncellemeler arasında beklenecek saniye. 900 saniyenin (15 dakika) altına düşürülmesi önerilmez.",
+                    "mode": "Hava Durumu varlığı için tahmin modu",
+                    "monitored_conditions": "Sensör oluşturulacak izlenen koşullar.",
+                    "pw_platform": "Oluşturulacak varlıklar",
+                    "daily_forecast_enabled": "Günlük tahmin sensörleri",
+                    "forecast_days": "Tahmin günleri",
+                    "hourly_forecast_enabled": "Saatlik tahmin sensörleri",
+                    "hourly_schedule": "Saatlik program",
+                    "forecast_hours": "Belirli saatler",
+                    "hourly_count": "Yaklaşan saat sayısı",
+                    "hourly_start": "Başlangıç saati",
+                    "hourly_end": "Bitiş saati",
+                    "hourly_interval": "Aralık (saat)"
+                },
+                "description": "Pirate Weather entegrasyonunu kurun. API anahtarı oluşturmak için pirateweather.net adresini ziyaret edin",
+                "data_description": {
+                    "forecast_hours": "Şu andan itibaren saat farkları (0–167). 0, geçerli tahmin saatidir.",
+                    "hourly_count": "1 saat ileriden başlar ve bu sayıya kadar her saati içerir (1–167).",
+                    "hourly_end": "Şu andan itibaren farklar (0–167). Aralığa denk geldiğinde bitiş saati dahil edilir."
+                }
+            },
+            "forecast_summary": {
+                "title": "Tahmin sensörlerini gözden geçir",
+                "description": "Paylaşılan koşul seçiminiz {daily_count} günlük ve {hourly_count} saatlik tahmin sensörü (toplam {forecast_total}) oluşturacaktır. Yalnızca her tahmin türü tarafından desteklenen koşullar sayılır. Mevcut durum sensörlerinin oluşturulması değişmez. Kaydetmek için Gönder'e basın."
+            }
+        }
+    },
+    "selector": {
+        "platform": {
+            "options": {
+                "weather": "Hava durumu varlığı",
+                "sensor": "Sensörler",
+                "both": "Hava durumu varlığı ve sensörler"
+            }
+        },
+        "forecast_day": {
+            "options": {
+                "0": "Bugün",
+                "1": "Yarın",
+                "2": "2 gün sonra",
+                "3": "3 gün sonra",
+                "4": "4 gün sonra",
+                "5": "5 gün sonra",
+                "6": "6 gün sonra",
+                "7": "7 gün sonra"
+            }
+        },
+        "hourly_schedule": {
+            "options": {
+                "specific": "Belirli saatler",
+                "next": "Sonraki N saat",
+                "interval": "Düzenli aralıklar"
+            }
+        }
+    }
+}
