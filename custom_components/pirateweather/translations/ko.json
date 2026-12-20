@@ -1,0 +1,139 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "이 위치는 이미 구성되어 있습니다"
+        },
+        "error": {
+            "cannot_connect": "연결하지 못했습니다",
+            "invalid_api_key": "API 키가 올바르지 않습니다",
+            "select_forecast_days": "하루 이상 선택하세요.",
+            "select_forecast_hours": "한 시간 이상 선택하세요.",
+            "invalid_hourly_range": "종료 시간은 시작 시간과 같거나 그보다 늦어야 합니다."
+        },
+        "step": {
+            "user": {
+                "sections": {
+                    "advanced": {
+                        "name": "고급",
+                        "data": {
+                            "models": "제외할 날씨 모델 (csv)",
+                            "pw_round": "값을 가장 가까운 정수로 반올림합니다. 선택한 단위가 시스템 단위와 일치하는지 확인하세요.",
+                            "endpoint": "개발용 또는 로컬 소스를 사용할 엔드포인트(https:// 포함). 기본값은 api.pirateweather.net입니다",
+                            "units": "단위."
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API 키",
+                    "language": "언어",
+                    "latitude": "위도. 현재 위치를 사용하려면 0으로 설정하세요",
+                    "longitude": "경도. 현재 위치를 사용하려면 0으로 설정하세요",
+                    "mode": "날씨 엔터티의 예보 모드",
+                    "monitored_conditions": "센서를 만들 모니터링 항목.",
+                    "pw_platform": "만들 엔터티",
+                    "scan_interval": "업데이트 간격(초). 900초(15분) 미만으로 줄이는 것은 권장하지 않습니다.",
+                    "daily_forecast_enabled": "일별 예보 센서",
+                    "forecast_days": "예보 날짜",
+                    "hourly_forecast_enabled": "시간별 예보 센서",
+                    "hourly_schedule": "시간별 일정",
+                    "forecast_hours": "특정 시간",
+                    "hourly_count": "앞으로의 시간 수",
+                    "hourly_start": "시작 시간",
+                    "hourly_end": "종료 시간",
+                    "hourly_interval": "간격(시간)"
+                },
+                "description": "Pirate Weather 통합 구성요소를 설정합니다. API 키를 발급하려면 pirateweather.net을 방문하세요",
+                "data_description": {
+                    "forecast_hours": "지금부터의 시간 오프셋(0–167). 0은 현재 예보 시간입니다.",
+                    "hourly_count": "1시간 뒤부터 이 숫자까지 매시간을 포함합니다(1–167).",
+                    "hourly_end": "지금부터의 오프셋(0–167). 종료 시간이 간격에 맞으면 포함됩니다."
+                }
+            },
+            "forecast_summary": {
+                "title": "예보 센서 확인",
+                "description": "공통으로 선택한 항목으로 일별 예보 센서 {daily_count}개와 시간별 예보 센서 {hourly_count}개(총 {forecast_total}개)가 만들어집니다. 각 예보 유형이 지원하는 항목만 계산합니다. 현재 상태 센서 생성은 바뀌지 않습니다. 저장하려면 제출하세요."
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "연결하지 못했습니다",
+            "invalid_api_key": "API 키가 올바르지 않습니다",
+            "select_forecast_days": "하루 이상 선택하세요.",
+            "select_forecast_hours": "한 시간 이상 선택하세요.",
+            "invalid_hourly_range": "종료 시간은 시작 시간과 같거나 그보다 늦어야 합니다."
+        },
+        "step": {
+            "init": {
+                "sections": {
+                    "advanced": {
+                        "name": "고급",
+                        "data": {
+                            "models": "제외할 날씨 모델 (csv)",
+                            "pw_round": "값을 가장 가까운 정수로 반올림합니다. 선택한 단위가 시스템 단위와 일치하는지 확인하세요.",
+                            "endpoint": "개발용 또는 로컬 소스를 사용할 엔드포인트(https:// 포함). 기본값은 api.pirateweather.net입니다",
+                            "units": "단위."
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API 키",
+                    "language": "언어",
+                    "latitude": "위도. 현재 위치를 사용하려면 0으로 설정하세요",
+                    "longitude": "경도. 현재 위치를 사용하려면 0으로 설정하세요",
+                    "scan_interval": "업데이트 간격(초). 900초(15분) 미만으로 줄이는 것은 권장하지 않습니다.",
+                    "mode": "날씨 엔터티의 예보 모드",
+                    "monitored_conditions": "센서를 만들 모니터링 항목.",
+                    "pw_platform": "만들 엔터티",
+                    "daily_forecast_enabled": "일별 예보 센서",
+                    "forecast_days": "예보 날짜",
+                    "hourly_forecast_enabled": "시간별 예보 센서",
+                    "hourly_schedule": "시간별 일정",
+                    "forecast_hours": "특정 시간",
+                    "hourly_count": "앞으로의 시간 수",
+                    "hourly_start": "시작 시간",
+                    "hourly_end": "종료 시간",
+                    "hourly_interval": "간격(시간)"
+                },
+                "description": "Pirate Weather 통합 구성요소를 설정합니다. API 키를 발급하려면 pirateweather.net을 방문하세요",
+                "data_description": {
+                    "forecast_hours": "지금부터의 시간 오프셋(0–167). 0은 현재 예보 시간입니다.",
+                    "hourly_count": "1시간 뒤부터 이 숫자까지 매시간을 포함합니다(1–167).",
+                    "hourly_end": "지금부터의 오프셋(0–167). 종료 시간이 간격에 맞으면 포함됩니다."
+                }
+            },
+            "forecast_summary": {
+                "title": "예보 센서 확인",
+                "description": "공통으로 선택한 항목으로 일별 예보 센서 {daily_count}개와 시간별 예보 센서 {hourly_count}개(총 {forecast_total}개)가 만들어집니다. 각 예보 유형이 지원하는 항목만 계산합니다. 현재 상태 센서 생성은 바뀌지 않습니다. 저장하려면 제출하세요."
+            }
+        }
+    },
+    "selector": {
+        "platform": {
+            "options": {
+                "weather": "날씨 엔터티",
+                "sensor": "센서",
+                "both": "날씨 엔터티와 센서"
+            }
+        },
+        "forecast_day": {
+            "options": {
+                "0": "오늘",
+                "1": "내일",
+                "2": "2일 후",
+                "3": "3일 후",
+                "4": "4일 후",
+                "5": "5일 후",
+                "6": "6일 후",
+                "7": "7일 후"
+            }
+        },
+        "hourly_schedule": {
+            "options": {
+                "specific": "특정 시간",
+                "next": "앞으로 N시간",
+                "interval": "일정한 간격"
+            }
+        }
+    }
+}

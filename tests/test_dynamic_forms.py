@@ -553,7 +553,7 @@ async def test_legacy_entity_ids_survive_options_save(
 
 
 @pytest.mark.parametrize(
-    "language", ["ar", "cs", "de", "en", "es", "fr", "nl", "pl", "sk"]
+    "language", ["ar", "cs", "de", "en", "es", "fr", "ko", "nl", "pl", "sk"]
 )
 def test_selector_translation_keys(language):
     """Every selector option uses a hassfest-compatible key in every language."""
