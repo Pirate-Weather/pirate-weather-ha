@@ -15,7 +15,7 @@ from homeassistant.const import (
     CONF_NAME,
     CONF_SCAN_INTERVAL,
 )
-from pytest_homeassistant_custom_component.common import MockConfigEntry
+from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.pirateweather.const import (
     CONF_ENDPOINT,
@@ -30,14 +30,6 @@ from custom_components.pirateweather.const import (
     PW_PLATFORM,
     PW_ROUND,
 )
-
-pytest_plugins = "pytest_homeassistant_custom_component"
-
-
-@pytest.fixture(autouse=True)
-def auto_enable_custom_integrations(enable_custom_integrations):
-    """Enable custom integrations for all tests."""
-    return
 
 
 @pytest.fixture
