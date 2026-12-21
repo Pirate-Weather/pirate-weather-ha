@@ -1,3 +1,5 @@
 pytest
-pytest-homeassistant-custom-component==0.13.375
+# Release must match the homeassistant version in requirements.txt.
+# The bluetooth extra pins habluetooth, whose 10.x release breaks the plugin.
+pytest-homeassistant[bluetooth]==2026.12.2
 pytest-asyncio

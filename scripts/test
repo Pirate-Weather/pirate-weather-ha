@@ -4,8 +4,17 @@ set -e
 
 cd "$(dirname "$0")/.."
 
+# The old plugin registers itself with pytest and supplies the same fixtures
+# as pytest-homeassistant, so it must not be installed alongside it.
+# Check package metadata, not imports: leftover folders from an uninstall
+# still import as an empty namespace package.
+if python3 -c "import importlib.metadata as m; m.version('pytest-homeassistant-custom-component')" 2>/dev/null; then
+    echo "Removing pytest-homeassistant-custom-component..."
+    python3 -m pip uninstall -y pytest-homeassistant-custom-component
+fi
+
 # Install test requirements if not already installed
-if ! python3 -c "import pytest" 2>/dev/null; then
+if ! python3 -c "import importlib.metadata as m; m.version('pytest-homeassistant')" 2>/dev/null; then
     echo "Installing test requirements..."
     python3 -m pip install -r requirements_test.txt
 fi

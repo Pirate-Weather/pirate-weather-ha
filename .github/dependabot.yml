@@ -13,6 +13,12 @@ updates:
       day: "monday"
       timezone: "America/Toronto"
     groups:
+      # Each pytest-homeassistant release pins one homeassistant version, so
+      # they must be bumped together. Listed first so it claims both packages.
+      homeassistant:
+        patterns:
+          - "homeassistant"
+          - "pytest-homeassistant"
       pytest:
         patterns:
           - "pytest"
@@ -25,6 +31,7 @@ updates:
           - "minor"
           - "patch"
         exclude-patterns:
+          - "homeassistant"
           - "pytest"
           - "pytest-*"
     open-pull-requests-limit: 100
