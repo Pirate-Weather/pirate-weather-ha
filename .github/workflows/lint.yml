@@ -34,4 +34,4 @@ jobs:
         - name: "Auto Commit"
           uses: stefanzweifel/git-auto-commit-action@v7.3.1
           with:
-            commit_message: 'style fixes by ruff'
+            commit_message: 'style: apply ruff fixes'

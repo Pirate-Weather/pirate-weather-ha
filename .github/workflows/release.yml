@@ -1,36 +1,73 @@
 name: "Release"
 
 on:
-  release:
-    types:
-      - "published"
+  push:
+    branches:
+      - "master"
+  # Recovery path: re-package and re-upload the ZIP for an existing release
+  # (e.g. if the upload step failed after release-please created the release).
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to (re)upload the ZIP for, e.g. v1.11.0"
+        required: true
+        type: string
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
-  release:
-    name: "Release"
+  release-please:
+    name: "Release Please"
+    if: ${{ github.event_name == 'push' }}
     runs-on: "ubuntu-latest"
     permissions:
       contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - name: "Checkout the repository"
-        uses: "actions/checkout@v7.0.1"
+      - name: "Run release-please"
+        id: release
+        uses: googleapis/release-please-action@v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
 
-      - name: "Adjust version number"
-        shell: "bash"
-        run: |
-          yq -i -o json '.version="${{ github.event.release.tag_name }}"' \
-            "${{ github.workspace }}/custom_components/pirateweather/manifest.json"
+  upload:
+    name: "Upload integration ZIP"
+    needs: release-please
+    if: >-
+      ${{ !cancelled() && (
+        needs.release-please.outputs.release_created == 'true' ||
+        github.event_name == 'workflow_dispatch'
+      ) }}
+    runs-on: "ubuntu-latest"
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.release-please.outputs.tag_name || inputs.tag }}
+    steps:
+      # Check out the release tag rather than the triggering SHA, so the ZIP
+      # always matches the release it is attached to. The release PR has
+      # already bumped manifest.json (without the "v" prefix).
+      - name: "Checkout the release tag"
+        uses: "actions/checkout@v7.0.1"
+        with:
+          ref: ${{ env.TAG }}
 
       - name: "ZIP the integration directory"
         shell: "bash"
         run: |
-          cd "${{ github.workspace }}/custom_components/pirateweather"
+          cd "${GITHUB_WORKSPACE}/custom_components/pirateweather"
           zip pirateweather.zip -r ./
 
       - name: "Upload the ZIP file to the release"
-        uses: softprops/action-gh-release@v3.0.6
-        with:
-          files: ${{ github.workspace }}/custom_components/pirateweather/pirateweather.zip
+        shell: "bash"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "$TAG" \
+            "${GITHUB_WORKSPACE}/custom_components/pirateweather/pirateweather.zip" \
+            --repo "$GITHUB_REPOSITORY" --clobber
