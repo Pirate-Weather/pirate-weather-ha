@@ -1,36 +1,46 @@
 name: "Release"
 
 on:
-  release:
-    types:
-      - "published"
+  push:
+    branches:
+      - "master"
 
 permissions:
   contents: write
+  issues: write
+  pull-requests: write
 
 jobs:
-  release:
-    name: "Release"
+  release-please:
+    name: "Release Please"
     runs-on: "ubuntu-latest"
-    permissions:
-      contents: write
     steps:
+      - name: "Run release-please"
+        id: release
+        uses: googleapis/release-please-action@v5.0.4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+      # The release PR has already bumped manifest.json (without the "v"
+      # prefix), so the checked-out tree is ready to ship as-is.
       - name: "Checkout the repository"
+        if: ${{ steps.release.outputs.release_created }}
         uses: "actions/checkout@v7.0.1"
 
-      - name: "Adjust version number"
-        shell: "bash"
-        run: |
-          yq -i -o json '.version="${{ github.event.release.tag_name }}"' \
-            "${{ github.workspace }}/custom_components/pirateweather/manifest.json"
-
       - name: "ZIP the integration directory"
+        if: ${{ steps.release.outputs.release_created }}
         shell: "bash"
         run: |
           cd "${{ github.workspace }}/custom_components/pirateweather"
           zip pirateweather.zip -r ./
 
       - name: "Upload the ZIP file to the release"
-        uses: softprops/action-gh-release@v3.0.6
-        with:
-          files: ${{ github.workspace }}/custom_components/pirateweather/pirateweather.zip
+        if: ${{ steps.release.outputs.release_created }}
+        shell: "bash"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ steps.release.outputs.tag_name }}" \
+            "${{ github.workspace }}/custom_components/pirateweather/pirateweather.zip" \
+            --repo "${{ github.repository }}"

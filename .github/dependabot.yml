@@ -34,6 +34,9 @@ updates:
           - "homeassistant"
           - "pytest"
           - "pytest-*"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     open-pull-requests-limit: 100
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -47,4 +50,7 @@ updates:
         update-types:     # the key used to specify the semver level to include in the group
         - "minor"         # an array, possible values being minor, patch and major
         - "patch"
+    commit-message:
+      prefix: "chore"
+      include: "scope"
     open-pull-requests-limit: 100
