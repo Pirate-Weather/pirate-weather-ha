@@ -57,6 +57,20 @@ jobs:
         with:
           ref: ${{ env.TAG }}
 
+      # Replace release-please's changelog-style body with GitHub's
+      # auto-generated release notes. Skipped on manual re-uploads so any
+      # hand edits to the notes are kept.
+      - name: "Use GitHub generated release notes"
+        if: ${{ github.event_name == 'push' }}
+        shell: "bash"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/releases/generate-notes" \
+            -f tag_name="$TAG" --jq .body > "${RUNNER_TEMP}/notes.md"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --notes-file "${RUNNER_TEMP}/notes.md"
+
       - name: "ZIP the integration directory"
         shell: "bash"
         run: |
