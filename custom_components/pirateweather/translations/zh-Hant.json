@@ -1,0 +1,139 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "此位置已設定過"
+        },
+        "error": {
+            "cannot_connect": "無法連線",
+            "invalid_api_key": "API 金鑰無效",
+            "select_forecast_days": "請至少選擇一天。",
+            "select_forecast_hours": "請至少選擇一個小時。",
+            "invalid_hourly_range": "結束小時必須大於或等於開始小時。"
+        },
+        "step": {
+            "user": {
+                "sections": {
+                    "advanced": {
+                        "name": "進階",
+                        "data": {
+                            "models": "要排除的天氣模型（以逗號分隔）",
+                            "pw_round": "將數值四捨五入至最接近的整數。請確認所選單位與系統單位一致。",
+                            "endpoint": "使用開發或本機來源的端點，需含 https://。預設為 api.pirateweather.net",
+                            "units": "單位。"
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API 金鑰",
+                    "language": "語言",
+                    "latitude": "緯度。設為 0 即使用目前位置",
+                    "longitude": "經度。設為 0 即使用目前位置",
+                    "mode": "天氣實體的預報模式",
+                    "monitored_conditions": "要建立感測器的監測項目。",
+                    "pw_platform": "要建立的實體",
+                    "scan_interval": "更新之間等待的秒數。不建議調低至 900 秒（15 分鐘）以下。",
+                    "daily_forecast_enabled": "每日預報感測器",
+                    "forecast_days": "預報天數",
+                    "hourly_forecast_enabled": "每小時預報感測器",
+                    "hourly_schedule": "每小時排程",
+                    "forecast_hours": "指定小時",
+                    "hourly_count": "未來小時數",
+                    "hourly_start": "開始小時",
+                    "hourly_end": "結束小時",
+                    "hourly_interval": "間隔（小時）"
+                },
+                "description": "設定 Pirate Weather 整合。如需產生 API 金鑰，請前往 pirateweather.net",
+                "data_description": {
+                    "forecast_hours": "從現在起算的小時偏移量（0–167）。0 代表目前的預報小時。",
+                    "hourly_count": "從 1 小時後開始，包含直到此數字為止的每一個小時（1–167）。",
+                    "hourly_end": "從現在起算的偏移量（0–167）。若結束時間剛好落在間隔上，則會包含在內。"
+                }
+            },
+            "forecast_summary": {
+                "title": "檢視預報感測器",
+                "description": "依照您共用的項目選擇，將建立 {daily_count} 個每日與 {hourly_count} 個每小時預報感測器（共 {forecast_total} 個）。僅計算各預報類型支援的項目。目前天氣狀況感測器的建立方式不變。按下提交即可儲存。"
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "無法連線",
+            "invalid_api_key": "API 金鑰無效",
+            "select_forecast_days": "請至少選擇一天。",
+            "select_forecast_hours": "請至少選擇一個小時。",
+            "invalid_hourly_range": "結束小時必須大於或等於開始小時。"
+        },
+        "step": {
+            "init": {
+                "sections": {
+                    "advanced": {
+                        "name": "進階",
+                        "data": {
+                            "models": "要排除的天氣模型（以逗號分隔）",
+                            "pw_round": "將數值四捨五入至最接近的整數。請確認所選單位與系統單位一致。",
+                            "endpoint": "使用開發或本機來源的端點，需含 https://。預設為 api.pirateweather.net",
+                            "units": "單位。"
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API 金鑰",
+                    "language": "語言",
+                    "latitude": "緯度。設為 0 即使用目前位置",
+                    "longitude": "經度。設為 0 即使用目前位置",
+                    "scan_interval": "更新之間等待的秒數。不建議調低至 900 秒（15 分鐘）以下。",
+                    "mode": "天氣實體的預報模式",
+                    "monitored_conditions": "要建立感測器的監測項目。",
+                    "pw_platform": "要建立的實體",
+                    "daily_forecast_enabled": "每日預報感測器",
+                    "forecast_days": "預報天數",
+                    "hourly_forecast_enabled": "每小時預報感測器",
+                    "hourly_schedule": "每小時排程",
+                    "forecast_hours": "指定小時",
+                    "hourly_count": "未來小時數",
+                    "hourly_start": "開始小時",
+                    "hourly_end": "結束小時",
+                    "hourly_interval": "間隔（小時）"
+                },
+                "description": "設定 Pirate Weather 整合。如需產生 API 金鑰，請前往 pirateweather.net",
+                "data_description": {
+                    "forecast_hours": "從現在起算的小時偏移量（0–167）。0 代表目前的預報小時。",
+                    "hourly_count": "從 1 小時後開始，包含直到此數字為止的每一個小時（1–167）。",
+                    "hourly_end": "從現在起算的偏移量（0–167）。若結束時間剛好落在間隔上，則會包含在內。"
+                }
+            },
+            "forecast_summary": {
+                "title": "檢視預報感測器",
+                "description": "依照您共用的項目選擇，將建立 {daily_count} 個每日與 {hourly_count} 個每小時預報感測器（共 {forecast_total} 個）。僅計算各預報類型支援的項目。目前天氣狀況感測器的建立方式不變。按下提交即可儲存。"
+            }
+        }
+    },
+    "selector": {
+        "platform": {
+            "options": {
+                "weather": "天氣實體",
+                "sensor": "感測器",
+                "both": "天氣實體與感測器"
+            }
+        },
+        "forecast_day": {
+            "options": {
+                "0": "今天",
+                "1": "明天",
+                "2": "2 天後",
+                "3": "3 天後",
+                "4": "4 天後",
+                "5": "5 天後",
+                "6": "6 天後",
+                "7": "7 天後"
+            }
+        },
+        "hourly_schedule": {
+            "options": {
+                "specific": "指定小時",
+                "next": "接下來 N 小時",
+                "interval": "固定間隔"
+            }
+        }
+    }
+}
