@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.12.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.11.0...v1.12.0) (2026-12-23)
+
+
+### Features
+
+* **i18n:** add Traditional Chinese translation ([#696](https://github.com/Pirate-Weather/pirate-weather-ha/issues/696)) ([84e764f](https://github.com/Pirate-Weather/pirate-weather-ha/commit/84e764f48cf3a3cc02707345ec16fe0bef574955))
+
+
+### Bug Fixes
+
+* keep zero coordinates so forecasts follow the Home Assistant location ([#697](https://github.com/Pirate-Weather/pirate-weather-ha/issues/697)) ([dc8f500](https://github.com/Pirate-Weather/pirate-weather-ha/commit/dc8f50042b4e6d2e85746c39e5a6ddcc89891e5e))
+
 ## [1.11.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.10.0...v1.11.0) (2026-12-22)
 
 
