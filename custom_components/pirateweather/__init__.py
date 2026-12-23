@@ -75,10 +75,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         endpoint = DEFAULT_ENDPOINT
         _LOGGER.info("Using default Pirate Weather Endpoint")
 
-    # If latitude or longitude is not configured fall back to the HA location
-    if not latitude:
+    # If latitude or longitude is not configured fall back to the HA location.
+    # A stored 0 is kept: the coordinator reads the HA location on every update.
+    if latitude is None:
         latitude = hass.config.latitude
-    if not longitude:
+    if longitude is None:
         longitude = hass.config.longitude
 
     scan_interval = max(scan_interval, 60)

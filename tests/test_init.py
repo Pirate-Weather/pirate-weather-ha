@@ -7,13 +7,24 @@ from unittest.mock import AsyncMock, Mock, patch
 import pytest
 from aiohttp import ClientError
 from homeassistant.config_entries import ConfigEntryState
-from homeassistant.const import CONF_API_KEY, CONF_MONITORED_CONDITIONS, CONF_NAME
+from homeassistant.const import (
+    CONF_API_KEY,
+    CONF_LATITUDE,
+    CONF_LONGITUDE,
+    CONF_MONITORED_CONDITIONS,
+    CONF_NAME,
+)
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceEntryType
 from homeassistant.helpers.entity_registry import async_get as async_get_entity_registry
 
-from custom_components.pirateweather.const import DEFAULT_NAME, DOMAIN, PW_PLATFORM
+from custom_components.pirateweather.const import (
+    DEFAULT_NAME,
+    DOMAIN,
+    ENTRY_WEATHER_COORDINATOR,
+    PW_PLATFORM,
+)
 
 
 async def test_setup_entry(
@@ -38,6 +49,61 @@ async def test_setup_entry(
     assert service_device is not None
     assert service_device.entry_type is DeviceEntryType.SERVICE
     assert service_device.manufacturer == "PirateWeather"
+
+
+async def test_setup_zero_coordinates_follow_home_assistant_location(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_aiohttp_session,
+    mock_config_entry,
+) -> None:
+    """Coordinates stored as 0 use the Home Assistant location on every update."""
+    hass.config.latitude = 45.0
+    hass.config.longitude = -122.0
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data={**mock_config_entry.data, CONF_LATITUDE: 0.0, CONF_LONGITUDE: 0.0},
+    )
+
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert "/45.0,-122.0?" in mock_aiohttp_session.get.call_args.args[0]
+
+    hass.config.latitude = 46.5
+    hass.config.longitude = -120.5
+    coordinator = hass.data[DOMAIN][mock_config_entry.entry_id][
+        ENTRY_WEATHER_COORDINATOR
+    ]
+    await coordinator.async_refresh()
+
+    assert "/46.5,-120.5?" in mock_aiohttp_session.get.call_args.args[0]
+
+
+async def test_setup_missing_coordinates_use_home_assistant_location(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_aiohttp_session,
+    mock_config_entry,
+) -> None:
+    """An entry without coordinates falls back to the Home Assistant location."""
+    hass.config.latitude = 45.0
+    hass.config.longitude = -122.0
+    mock_config_entry.add_to_hass(hass)
+    hass.config_entries.async_update_entry(
+        mock_config_entry,
+        data={
+            key: value
+            for key, value in mock_config_entry.data.items()
+            if key not in (CONF_LATITUDE, CONF_LONGITUDE)
+        },
+    )
+
+    assert await hass.config_entries.async_setup(mock_config_entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert "/45.0,-122.0?" in mock_aiohttp_session.get.call_args.args[0]
 
 
 async def test_unload_entry(
