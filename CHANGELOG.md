@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.13.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.12.0...v1.13.0) (2026-12-29)
+
+
+### Features
+
+* **i18n:** add Simplified Chinese for Pirate Weather setup and options ([#701](https://github.com/Pirate-Weather/pirate-weather-ha/issues/701)) ([ed168ca](https://github.com/Pirate-Weather/pirate-weather-ha/commit/ed168cadc30ff12f103514b8694b52daffa57d86))
+
+
+### Bug Fixes
+
+* **manifest:** update repository URLs to Pirate-Weather org ([#700](https://github.com/Pirate-Weather/pirate-weather-ha/issues/700)) ([f2242c6](https://github.com/Pirate-Weather/pirate-weather-ha/commit/f2242c6901ec58c7cf47bacaa6df50dc3f6e392a))
+
 ## [1.12.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.11.0...v1.12.0) (2026-12-23)
 
 
