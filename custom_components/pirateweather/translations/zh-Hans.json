@@ -1,0 +1,139 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "此位置已配置"
+        },
+        "error": {
+            "cannot_connect": "连接失败",
+            "invalid_api_key": "API 密钥无效",
+            "select_forecast_days": "请至少选择一天。",
+            "select_forecast_hours": "请至少选择一个小时。",
+            "invalid_hourly_range": "结束小时数不能小于起始小时数。"
+        },
+        "step": {
+            "user": {
+                "sections": {
+                    "advanced": {
+                        "name": "高级选项",
+                        "data": {
+                            "models": "要排除的天气模型（用英文逗号分隔）",
+                            "pw_round": "将数值四舍五入到最接近的整数。请确保所选单位与系统单位一致。",
+                            "endpoint": "如需使用开发环境或本地数据源，请输入以 https:// 开头的地址。默认值为 api.pirateweather.net",
+                            "units": "单位"
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API 密钥",
+                    "language": "语言",
+                    "latitude": "纬度（设为 0 表示使用当前位置）",
+                    "longitude": "经度（设为 0 表示使用当前位置）",
+                    "mode": "天气实体的预报模式",
+                    "monitored_conditions": "要为哪些天气指标创建传感器",
+                    "pw_platform": "要创建的实体",
+                    "scan_interval": "更新间隔（秒）。不建议设为低于 900 秒（15 分钟）的值。",
+                    "daily_forecast_enabled": "每日预报传感器",
+                    "forecast_days": "预报日期",
+                    "hourly_forecast_enabled": "逐小时预报传感器",
+                    "hourly_schedule": "逐小时预报计划",
+                    "forecast_hours": "指定小时",
+                    "hourly_count": "未来小时数",
+                    "hourly_start": "起始小时数",
+                    "hourly_end": "结束小时数",
+                    "hourly_interval": "间隔（小时）"
+                },
+                "description": "配置 Pirate Weather 集成。请访问 pirateweather.net 生成 API 密钥。",
+                "data_description": {
+                    "forecast_hours": "从现在起的小时数（0–167）。0 表示当前预报时段。",
+                    "hourly_count": "从 1 小时后开始，逐小时预报，直到指定的小时数（1–167），含最后一小时。",
+                    "hourly_end": "从现在起的小时数（0–167）。如果结束时间恰好落在所设间隔的时间点上，则包含该时间点。"
+                }
+            },
+            "forecast_summary": {
+                "title": "确认预报传感器",
+                "description": "根据您为两类预报选择的共同指标，将创建 {daily_count} 个每日预报传感器和 {hourly_count} 个逐小时预报传感器，共 {forecast_total} 个。每类预报仅统计其支持的指标。当前天气传感器的创建方式不变。请提交以保存。"
+            }
+        }
+    },
+    "options": {
+        "error": {
+            "cannot_connect": "连接失败",
+            "invalid_api_key": "API 密钥无效",
+            "select_forecast_days": "请至少选择一天。",
+            "select_forecast_hours": "请至少选择一个小时。",
+            "invalid_hourly_range": "结束小时数不能小于起始小时数。"
+        },
+        "step": {
+            "init": {
+                "sections": {
+                    "advanced": {
+                        "name": "高级选项",
+                        "data": {
+                            "models": "要排除的天气模型（用英文逗号分隔）",
+                            "pw_round": "将数值四舍五入到最接近的整数。请确保所选单位与系统单位一致。",
+                            "endpoint": "如需使用开发环境或本地数据源，请输入以 https:// 开头的地址。默认值为 api.pirateweather.net",
+                            "units": "单位"
+                        }
+                    }
+                },
+                "data": {
+                    "api_key": "API 密钥",
+                    "language": "语言",
+                    "latitude": "纬度（设为 0 表示使用当前位置）",
+                    "longitude": "经度（设为 0 表示使用当前位置）",
+                    "scan_interval": "更新间隔（秒）。不建议设为低于 900 秒（15 分钟）的值。",
+                    "mode": "天气实体的预报模式",
+                    "monitored_conditions": "要为哪些天气指标创建传感器",
+                    "pw_platform": "要创建的实体",
+                    "daily_forecast_enabled": "每日预报传感器",
+                    "forecast_days": "预报日期",
+                    "hourly_forecast_enabled": "逐小时预报传感器",
+                    "hourly_schedule": "逐小时预报计划",
+                    "forecast_hours": "指定小时",
+                    "hourly_count": "未来小时数",
+                    "hourly_start": "起始小时数",
+                    "hourly_end": "结束小时数",
+                    "hourly_interval": "间隔（小时）"
+                },
+                "description": "配置 Pirate Weather 集成。请访问 pirateweather.net 生成 API 密钥。",
+                "data_description": {
+                    "forecast_hours": "从现在起的小时数（0–167）。0 表示当前预报时段。",
+                    "hourly_count": "从 1 小时后开始，逐小时预报，直到指定的小时数（1–167），含最后一小时。",
+                    "hourly_end": "从现在起的小时数（0–167）。如果结束时间恰好落在所设间隔的时间点上，则包含该时间点。"
+                }
+            },
+            "forecast_summary": {
+                "title": "确认预报传感器",
+                "description": "根据您为两类预报选择的共同指标，将创建 {daily_count} 个每日预报传感器和 {hourly_count} 个逐小时预报传感器，共 {forecast_total} 个。每类预报仅统计其支持的指标。当前天气传感器的创建方式不变。请提交以保存。"
+            }
+        }
+    },
+    "selector": {
+        "platform": {
+            "options": {
+                "weather": "天气实体",
+                "sensor": "传感器",
+                "both": "天气实体和传感器"
+            }
+        },
+        "forecast_day": {
+            "options": {
+                "0": "今天",
+                "1": "明天",
+                "2": "2 天后",
+                "3": "3 天后",
+                "4": "4 天后",
+                "5": "5 天后",
+                "6": "6 天后",
+                "7": "7 天后"
+            }
+        },
+        "hourly_schedule": {
+            "options": {
+                "specific": "指定小时",
+                "next": "未来 N 小时",
+                "interval": "固定间隔"
+            }
+        }
+    }
+}
