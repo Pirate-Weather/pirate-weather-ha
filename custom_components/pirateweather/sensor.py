@@ -1343,7 +1343,7 @@ class PirateWeatherSensor(SensorEntity):
             return state
 
         if "summary" in self.type:
-            self._icon = getattr(data, "icon", "")
+            self._icon = data.get("icon")
 
         # If output rounding is requested, round to nearest integer
         if self.output_round == "Yes":

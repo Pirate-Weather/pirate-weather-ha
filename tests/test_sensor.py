@@ -342,3 +342,41 @@ async def test_sensor_distance_units(
         sensor = hass.states.get(f"sensor.pirateweather_{name}")
         assert sensor is not None
         assert sensor.attributes.get("unit_of_measurement") == expected_unit
+
+
+async def test_summary_sensors_show_weather_picture(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_config_entry_data,
+) -> None:
+    """Test that every summary sensor shows the picture of its own forecast."""
+    config_data = mock_config_entry_data.copy()
+    config_data[CONF_MONITORED_CONDITIONS] = ["summary", "daily_summary"]
+    config_data[PW_PLATFORM] = ["Sensor"]
+    config_data["forecast"] = ["0"]
+    config_data["hourly_forecast"] = ["0"]
+
+    entry = MockConfigEntry(
+        version=2,
+        domain=DOMAIN,
+        title="PirateWeather",
+        data=config_data,
+        unique_id="test_sensor_summary_unique_id",
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    # In the fixture the week as a whole is windy, and now, hour 0 and day 0 are clear
+    for name, picture in {
+        "daily_summary": "weather-windy.svg",
+        "summary": "weather-sunny.svg",
+        "summary_0d": "weather-sunny.svg",
+        "summary_0h": "weather-sunny.svg",
+    }.items():
+        sensor = hass.states.get(f"sensor.pirateweather_{name}")
+        assert sensor is not None
+        assert sensor.attributes.get("entity_picture") == (
+            f"/static/images/darksky/{picture}"
+        )
