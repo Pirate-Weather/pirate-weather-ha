@@ -307,6 +307,8 @@ async def test_sensors_are_not_polled(
         await hass.async_block_till_done(wait_background_tasks=True)
 
     assert native_value.call_count == 0
+
+
 @pytest.mark.parametrize(
     ("units", "expected_unit"),
     [("si", "km"), ("ca", "km"), ("uk", "mi"), ("us", "mi")],
