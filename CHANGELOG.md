@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.14.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.13.0...v1.14.0) (2026-12-30)
+
+
+### Features
+
+* **i18n:** Add Hebrew translation ([#706](https://github.com/Pirate-Weather/pirate-weather-ha/issues/706)) ([d4ddaeb](https://github.com/Pirate-Weather/pirate-weather-ha/commit/d4ddaeb134a83db7fe4139eb8f73a5981f9d9125))
+
+
+### Bug Fixes
+
+* **sensor:** stop polling sensors that the coordinator already updates ([#705](https://github.com/Pirate-Weather/pirate-weather-ha/issues/705)) ([3029fe0](https://github.com/Pirate-Weather/pirate-weather-ha/commit/3029fe066ba58e98c318fe456c5f2214963a3c53))
+* show visibility and storm distance in miles for UK units ([#704](https://github.com/Pirate-Weather/pirate-weather-ha/issues/704)) ([70bd37d](https://github.com/Pirate-Weather/pirate-weather-ha/commit/70bd37d5069a5e4afdf98af8d0815513f5f7ac76))
+
 ## [1.13.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.12.0...v1.13.0) (2026-12-29)
 
 
