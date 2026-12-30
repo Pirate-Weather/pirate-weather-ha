@@ -269,3 +269,38 @@ async def test_sensor_unit_system(
     assert temp_sensor is not None
     # Check unit is correct for SI
     assert temp_sensor.attributes.get("unit_of_measurement") == "°C"
+
+
+@pytest.mark.parametrize(
+    ("units", "expected_unit"),
+    [("si", "km"), ("ca", "km"), ("uk", "mi"), ("us", "mi")],
+)
+async def test_sensor_distance_units(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_config_entry_data,
+    units: str,
+    expected_unit: str,
+) -> None:
+    """Test that distances use the unit the API documents for each unit system."""
+    config_data = mock_config_entry_data.copy()
+    config_data[CONF_UNITS] = units
+    config_data[CONF_MONITORED_CONDITIONS] = ["visibility", "nearest_storm_distance"]
+    config_data[PW_PLATFORM] = ["Sensor"]
+
+    entry = MockConfigEntry(
+        version=2,
+        domain=DOMAIN,
+        title="PirateWeather",
+        data=config_data,
+        unique_id="test_sensor_distance_unique_id",
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    for name in ("visibility", "nearest_storm_distance"):
+        sensor = hass.states.get(f"sensor.pirateweather_{name}")
+        assert sensor is not None
+        assert sensor.attributes.get("unit_of_measurement") == expected_unit
