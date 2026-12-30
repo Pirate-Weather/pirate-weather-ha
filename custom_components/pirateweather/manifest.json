@@ -10,5 +10,5 @@
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/Pirate-Weather/pirate-weather-ha/issues",
-  "version": "1.13.0"
+  "version": "1.14.0"
 }
