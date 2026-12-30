@@ -1114,7 +1114,7 @@ async def async_setup_entry(
 class PirateWeatherSensor(SensorEntity):
     """Class for an Pirate Weather sensor."""
 
-    # _attr_should_poll = False
+    _attr_should_poll = False
     _attr_attribution = ATTRIBUTION
     entity_description: PirateWeatherSensorEntityDescription
 

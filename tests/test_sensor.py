@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+from unittest.mock import PropertyMock, patch
+
 import pytest
 from homeassistant.const import (
     CONF_API_KEY,
@@ -14,7 +17,8 @@ from homeassistant.const import (
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr
 from homeassistant.helpers.device_registry import DeviceEntryType
-from pytest_homeassistant.common import MockConfigEntry
+from homeassistant.util import dt as dt_util
+from pytest_homeassistant.common import MockConfigEntry, async_fire_time_changed
 
 from custom_components.pirateweather.const import (
     CONF_ENDPOINT,
@@ -27,6 +31,7 @@ from custom_components.pirateweather.const import (
     PW_PLATFORM,
     PW_ROUND,
 )
+from custom_components.pirateweather.sensor import PirateWeatherSensor
 
 
 async def test_sensor_setup(
@@ -271,6 +276,37 @@ async def test_sensor_unit_system(
     assert temp_sensor.attributes.get("unit_of_measurement") == "°C"
 
 
+async def test_sensors_are_not_polled(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_config_entry_data,
+) -> None:
+    """Sensors are only written when the coordinator updates, not every 30 s."""
+    entry = MockConfigEntry(
+        version=2,
+        domain=DOMAIN,
+        data={
+            **mock_config_entry_data,
+            PW_PLATFORM: ["Sensor"],
+            CONF_MONITORED_CONDITIONS: ["temperature"],
+        },
+        unique_id="test_sensors_are_not_polled_unique_id",
+    )
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    assert hass.states.async_entity_ids("sensor")
+
+    with patch.object(
+        PirateWeatherSensor,
+        "native_value",
+        new_callable=PropertyMock,
+        return_value=None,
+    ) as native_value:
+        async_fire_time_changed(hass, dt_util.utcnow() + timedelta(seconds=31))
+        await hass.async_block_till_done(wait_background_tasks=True)
+
+    assert native_value.call_count == 0
 @pytest.mark.parametrize(
     ("units", "expected_unit"),
     [("si", "km"), ("ca", "km"), ("uk", "mi"), ("us", "mi")],
