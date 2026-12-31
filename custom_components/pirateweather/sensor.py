@@ -1357,7 +1357,7 @@ class PirateWeatherSensor(SensorEntity):
         # Some state data needs to be rounded to whole values or converted to
         # percentages
         if self.type in ["precip_probability", "cloud_cover", "humidity"]:
-            state = int(state * 100)
+            state = round(state * 100)
 
         # Convert unix times to datetimes times
         if self.type in [
