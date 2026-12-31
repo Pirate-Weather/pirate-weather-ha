@@ -28,6 +28,7 @@ from custom_components.pirateweather.const import (
     DEFAULT_LANGUAGE,
     DEFAULT_NAME,
     DOMAIN,
+    ENTRY_WEATHER_COORDINATOR,
     PW_PLATFORM,
     PW_ROUND,
 )
@@ -380,3 +381,109 @@ async def test_summary_sensors_show_weather_picture(
         assert sensor.attributes.get("entity_picture") == (
             f"/static/images/darksky/{picture}"
         )
+
+
+async def test_summary_sensor_updates_or_clears_picture_when_summary_missing(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_config_entry_data,
+    mock_pirate_weather_response,
+) -> None:
+    """Test that summary sensors update or clear entity_picture even if summary is missing."""
+    config_data = mock_config_entry_data.copy()
+    config_data[CONF_MONITORED_CONDITIONS] = ["summary"]
+    config_data[PW_PLATFORM] = ["Sensor"]
+    config_data["hourly_forecast"] = ["0"]
+
+    entry = MockConfigEntry(
+        version=2,
+        domain=DOMAIN,
+        title="PirateWeather",
+        data=config_data,
+        unique_id="test_sensor_summary_missing_unique_id",
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert (
+        hass.states.get("sensor.pirateweather_summary").attributes.get("entity_picture")
+        == "/static/images/darksky/weather-sunny.svg"
+    )
+    assert (
+        hass.states.get("sensor.pirateweather_summary_0h").attributes.get(
+            "entity_picture"
+        )
+        == "/static/images/darksky/weather-sunny.svg"
+    )
+
+    # Drop summary from both points: currently gets a new rain icon, hour 0 loses its icon.
+    mock_pirate_weather_response["currently"].pop("summary")
+    mock_pirate_weather_response["currently"]["icon"] = "rain"
+    mock_pirate_weather_response["hourly"]["data"][0].pop("summary")
+    mock_pirate_weather_response["hourly"]["data"][0].pop("icon")
+
+    coordinator = hass.data[DOMAIN][entry.entry_id][ENTRY_WEATHER_COORDINATOR]
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    current_sensor = hass.states.get("sensor.pirateweather_summary")
+    assert current_sensor is not None
+    assert current_sensor.state == "unknown"
+    assert (
+        current_sensor.attributes.get("entity_picture")
+        == "/static/images/darksky/weather-pouring.svg"
+    )
+
+    hourly_sensor = hass.states.get("sensor.pirateweather_summary_0h")
+    assert hourly_sensor is not None
+    assert hourly_sensor.state == "unknown"
+    assert hourly_sensor.attributes.get("entity_picture") is None
+
+
+async def test_summary_forecast_clears_picture_when_forecast_shortens(
+    hass: HomeAssistant,
+    mock_get_clientsession,
+    mock_config_entry_data,
+    mock_pirate_weather_response,
+) -> None:
+    """Test that out-of-range hourly and daily summary sensors clear stale entity_picture."""
+    config_data = mock_config_entry_data.copy()
+    config_data[CONF_MONITORED_CONDITIONS] = ["summary"]
+    config_data[PW_PLATFORM] = ["Sensor"]
+    config_data["forecast"] = ["0"]
+    config_data["hourly_forecast"] = ["0"]
+
+    entry = MockConfigEntry(
+        version=2,
+        domain=DOMAIN,
+        title="PirateWeather",
+        data=config_data,
+        unique_id="test_sensor_summary_short_forecast_unique_id",
+    )
+    entry.add_to_hass(hass)
+
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    for name in ("summary_0h", "summary_0d"):
+        sensor = hass.states.get(f"sensor.pirateweather_{name}")
+        assert sensor is not None
+        assert (
+            sensor.attributes.get("entity_picture")
+            == "/static/images/darksky/weather-sunny.svg"
+        )
+
+    mock_pirate_weather_response["hourly"]["data"] = []
+    mock_pirate_weather_response["daily"]["data"] = []
+
+    coordinator = hass.data[DOMAIN][entry.entry_id][ENTRY_WEATHER_COORDINATOR]
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    for name in ("summary_0h", "summary_0d"):
+        sensor = hass.states.get(f"sensor.pirateweather_{name}")
+        assert sensor is not None
+        assert sensor.state == "unknown"
+        assert sensor.attributes.get("entity_picture") is None

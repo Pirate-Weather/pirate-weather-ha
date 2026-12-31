@@ -1298,6 +1298,7 @@ class PirateWeatherSensor(SensorEntity):
             if 0 <= self.forecast_hour < len(hourly.data):
                 native_val = self.get_state(hourly.data[self.forecast_hour].d)
             else:
+                self._icon = None
                 native_val = None
 
         elif self.type == "daily_summary":
@@ -1309,6 +1310,7 @@ class PirateWeatherSensor(SensorEntity):
             if 0 <= self.forecast_day < len(daily.data):
                 native_val = self.get_state(daily.data[self.forecast_day].d)
             else:
+                self._icon = None
                 native_val = None
         else:
             currently = self._weather_coordinator.data.currently()
@@ -1323,6 +1325,8 @@ class PirateWeatherSensor(SensorEntity):
 
         If the sensor type is unknown, the current state is returned.
         """
+        if "summary" in self.type:
+            self._icon = data.get("icon")
 
         if self.type == "fire_risk_level":
             if self.forecast_hour is not None:
@@ -1341,9 +1345,6 @@ class PirateWeatherSensor(SensorEntity):
 
         if state is None:
             return state
-
-        if "summary" in self.type:
-            self._icon = data.get("icon")
 
         # If output rounding is requested, round to nearest integer
         if self.output_round == "Yes":
