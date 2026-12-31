@@ -310,11 +310,8 @@ class PirateWeatherConfigFlow(_ForecastSummaryMixin, ConfigFlow, domain=DOMAIN):
                         "Invalid API Key, Ensure that you've subscribed to API at https://pirate-weather.apiable.io/"
                     )
 
-            except ClientError:
-                _LOGGER.warning(
-                    "Pirate Weather Setup Error: API HTTP Error: %s", api_status
-                )
-                errors["base"] = "API Error: %s", api_status
+            except ClientError, TimeoutError:
+                errors["base"] = "cannot_connect"
 
             if errors:
                 _LOGGER.warning(errors)

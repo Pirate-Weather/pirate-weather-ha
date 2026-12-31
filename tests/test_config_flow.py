@@ -105,6 +105,44 @@ async def test_form_invalid_api_key(
         }
 
 
+@pytest.mark.parametrize("exception", [ClientError(), TimeoutError()])
+async def test_form_cannot_connect(
+    hass: HomeAssistant, mock_api_key, mock_latitude, mock_longitude, exception
+) -> None:
+    """A failed connection keeps the form open and permits another attempt."""
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": config_entries.SOURCE_USER}
+    )
+    user_input = {
+        CONF_API_KEY: mock_api_key,
+        CONF_LATITUDE: mock_latitude,
+        CONF_LONGITUDE: mock_longitude,
+        "advanced": {CONF_ENDPOINT: DEFAULT_ENDPOINT},
+    }
+
+    with patch(
+        "custom_components.pirateweather.config_flow._is_pw_api_online",
+        side_effect=exception,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input
+        )
+
+    assert result["type"] is FlowResultType.FORM
+    assert result["errors"] == {"base": "cannot_connect"}
+
+    with patch(
+        "custom_components.pirateweather.config_flow._is_pw_api_online",
+        return_value=200,
+    ):
+        result = await hass.config_entries.flow.async_configure(
+            result["flow_id"], user_input
+        )
+        await hass.async_block_till_done()
+
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+
+
 async def test_form_duplicate(
     hass: HomeAssistant,
     mock_get_clientsession_config_flow,
