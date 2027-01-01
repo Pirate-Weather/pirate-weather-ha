@@ -255,6 +255,21 @@ def test_valid_measurements_keep_rounding_and_unit_conversion(
     )
 
 
+@pytest.mark.parametrize(
+    ("condition", "key"),
+    [
+        ("precip_probability", "precipProbability"),
+        ("cloud_cover", "cloudCover"),
+        ("humidity", "humidity"),
+    ],
+)
+def test_percentages_are_not_truncated(coordinator, condition, key):
+    """Every two-decimal fraction must keep its value as a percentage."""
+    sensor = make_sensor(coordinator, condition)
+    percentages = [sensor.get_state({key: value / 100}) for value in range(101)]
+    assert percentages == list(range(101))
+
+
 def test_alert_attributes_before_first_read(coordinator):
     """Home Assistant can request attributes before the first native value."""
     assert make_sensor(coordinator, "alerts").extra_state_attributes["attribution"]
