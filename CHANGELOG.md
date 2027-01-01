@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.14.1](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.14.0...v1.14.1) (2027-01-01)
+
+
+### Bug Fixes
+
+* **config_flow:** keep the setup form open when the API cannot be reached ([#711](https://github.com/Pirate-Weather/pirate-weather-ha/issues/711)) ([fa739bd](https://github.com/Pirate-Weather/pirate-weather-ha/commit/fa739bd58c13bd560efbbfb9864e4c25d5a2ed9a))
+* **sensor:** round percentages instead of truncating them ([#713](https://github.com/Pirate-Weather/pirate-weather-ha/issues/713)) ([a035923](https://github.com/Pirate-Weather/pirate-weather-ha/commit/a035923f98102cb66baee42dc8251f9901e0c19c))
+* show the weather picture on the Summary sensors ([#710](https://github.com/Pirate-Weather/pirate-weather-ha/issues/710)) ([393e342](https://github.com/Pirate-Weather/pirate-weather-ha/commit/393e342cdab136f831259a0ad5ef556cdc384d74))
+
 ## [1.14.0](https://github.com/Pirate-Weather/pirate-weather-ha/compare/v1.13.0...v1.14.0) (2026-12-30)
 
 
